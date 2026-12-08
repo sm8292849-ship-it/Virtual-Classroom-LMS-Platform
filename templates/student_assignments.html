@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Assignments | LearnHub{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+    <div>
+        <span class="eyebrow">ACADEMIC WORK</span>
+        <h1>My Assignments 📝</h1>
+        <p>Complete your tasks and submit your answers.</p>
+    </div>
+    <div class="date-label">Student Workspace</div>
+</div>
+
+<div class="assignment-list">
+
+    {% for assignment in assignments %}
+
+    <div class="assignment-card">
+
+        <div class="assignment-header">
+            <div>
+                <span class="assignment-label">ASSIGNMENT</span>
+                <h2>{{ assignment.title }}</h2>
+            </div>
+            <div class="assignment-icon">📄</div>
+        </div>
+
+        <div class="assignment-details">
+            <p><strong>📚 Course:</strong> {{ assignment.course_title }}</p>
+            <p><strong>📅 Due Date:</strong> {{ assignment.due_date }}</p>
+        </div>
+
+        <div class="assignment-description">
+            <h3>Description</h3>
+            <p>{{ assignment.description }}</p>
+        </div>
+
+        <div class="submission-section">
+            <h3>Submit Your Answer</h3>
+
+            <form method="POST"
+                  action="{{ url_for('submit_assignment', assignment_id=assignment.id) }}">
+
+                <textarea
+                    name="answer"
+                    placeholder="Write your assignment answer here..."
+                    required></textarea>
+
+                <button type="submit">
+                    Submit Assignment →
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h2>📝 No Assignments Available</h2>
+        <p>You currently have no assignments. Check back later!</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="back-link">
+    <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+</div>
+
+{% endblock %}

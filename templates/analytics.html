@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+
+{% block title %}Performance Analytics{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Student Performance Analytics</h1>
+
+    <h2>Course Statistics</h2>
+
+    {% for item in data %}
+        <div>
+            <h3>{{ item.course_name }}</h3>
+            <p>Total Students: {{ item.total_students }}</p>
+            <p>Total Assignments: {{ item.total_assignments }}</p>
+            <p>Total Submissions: {{ item.total_submissions }}</p>
+        </div>
+        <hr>
+    {% else %}
+        <p>No analytics data available.</p>
+    {% endfor %}
+
+    <h2>Enrollment Chart</h2>
+
+    {{ chart_html | safe }}
+
+    <br>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+
+{% endblock %}

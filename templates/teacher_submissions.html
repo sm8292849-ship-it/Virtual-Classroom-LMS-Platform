@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Submissions | LearnHub{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+    <div>
+        <span class="eyebrow">TEACHER WORKSPACE</span>
+        <h1>Student Submissions 📋</h1>
+        <p>Review student answers and provide grades and feedback.</p>
+    </div>
+    <div class="date-label">Evaluation Center</div>
+</div>
+
+<div class="submission-list">
+
+    {% for item in submissions %}
+
+    <div class="submission-card">
+
+        <div class="submission-header">
+            <div>
+                <span class="assignment-label">ASSIGNMENT</span>
+                <h2>{{ item.assignment_title }}</h2>
+            </div>
+            <div class="assignment-icon">📄</div>
+        </div>
+
+        <div class="submission-info">
+            <p><strong>👨‍🎓 Student:</strong> {{ item.student_name }}</p>
+            <p><strong>🕒 Submitted:</strong> {{ item.submitted_at }}</p>
+        </div>
+
+        <div class="student-answer">
+            <h3>Student's Answer</h3>
+            <p>{{ item.answer }}</p>
+        </div>
+
+        <div class="current-grade">
+            <p>
+                <strong>Current Grade:</strong>
+                {{ item.grade or "Not Graded" }}
+            </p>
+            <p>
+                <strong>Feedback:</strong>
+                {{ item.feedback or "No feedback yet" }}
+            </p>
+        </div>
+
+        <div class="grading-section">
+            <h3>Evaluate Submission</h3>
+
+            <form method="POST"
+                  action="{{ url_for('grade_submission', submission_id=item.id) }}">
+
+                <label>Enter Grade / Marks</label>
+                <input
+                    type="text"
+                    name="grade"
+                    placeholder="Example: 9/10"
+                    required>
+
+                <label>Teacher Feedback</label>
+                <textarea
+                    name="feedback"
+                    placeholder="Write feedback for the student..."></textarea>
+
+                <button type="submit">
+                    Save Grade & Feedback →
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h2>📭 No Submissions Yet</h2>
+        <p>Student submissions will appear here when students submit their assignments.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="back-link">
+    <a href="{{ url_for('teacher_courses') }}">← Back to My Courses</a>
+</div>
+
+{% endblock %}

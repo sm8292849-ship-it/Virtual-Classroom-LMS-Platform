@@ -1,0 +1,72 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Explore Courses | LearnHub{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+    <div>
+        <span class="eyebrow">LEARNING LIBRARY</span>
+        <h1>Explore Courses 📚</h1>
+        <p>Discover courses and start your learning journey.</p>
+    </div>
+    <div class="date-label">Available Courses</div>
+</div>
+
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <div class="alert-message">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="course-grid">
+
+    {% for course in courses %}
+
+    <div class="course-card">
+
+        <div class="course-banner">
+            <span>📖</span>
+            <span class="course-tag">ONLINE COURSE</span>
+        </div>
+
+        <div class="course-body">
+            <h2>{{ course.title }}</h2>
+
+            <p>{{ course.description }}</p>
+
+            <div class="teacher-info">
+                <span>👨‍🏫</span>
+                <span>Teacher: {{ course.teacher_name or "Not assigned" }}</span>
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('enroll', course_id=course.id) }}">
+
+                <button type="submit" class="enroll-button">
+                    Enroll Now →
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h2>📚 No Courses Available</h2>
+        <p>There are no courses available right now. Please check again later.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="back-link">
+    <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+</div>
+
+{% endblock %}

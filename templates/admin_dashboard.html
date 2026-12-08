@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | LearnHub{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+    <div>
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h1>Welcome, Admin! 👋</h1>
+        <p>Here's an overview of your LMS platform.</p>
+    </div>
+    <div class="date-label">Platform Overview</div>
+</div>
+
+<div class="admin-stats">
+
+    <div class="stat-card">
+        <div class="stat-icon purple">🎓</div>
+        <h3>Total Students</h3>
+        <div class="stat-number">{{ total_students }}</div>
+        <p>Registered learners</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">👨‍🏫</div>
+        <h3>Total Teachers</h3>
+        <div class="stat-number">{{ total_teachers }}</div>
+        <p>Registered instructors</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">📚</div>
+        <h3>Total Courses</h3>
+        <div class="stat-number">{{ total_courses }}</div>
+        <p>Available courses</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">📝</div>
+        <h3>Total Assignments</h3>
+        <div class="stat-number">{{ total_assignments }}</div>
+        <p>Created assignments</p>
+    </div>
+
+</div>
+
+<div class="admin-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Registered Students</h2>
+            <p>Students enrolled in the LMS platform.</p>
+        </div>
+        <span class="table-count">{{ total_students }} Students</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Student Name</th>
+                    <th>Email Address</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td><strong>{{ student.name }}</strong></td>
+                    <td>{{ student.email }}</td>
+                    <td><span class="active-status">Active</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="empty-table">
+                        No students registered yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<div class="admin-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Registered Teachers</h2>
+            <p>Teachers managing courses on the platform.</p>
+        </div>
+        <span class="table-count">{{ total_teachers }} Teachers</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Teacher Name</th>
+                    <th>Email Address</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for teacher in teachers %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td><strong>{{ teacher.name }}</strong></td>
+                    <td>{{ teacher.email }}</td>
+                    <td><span class="active-status">Active</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="empty-table">
+                        No teachers registered yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Virtual Classroom LMS{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% if session.get('user_id') %}
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <div>
+                <h2>LearnHub</h2>
+                <small>Virtual Classroom</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            {% if session.get('role') == 'student' %}
+                <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+                <a href="{{ url_for('courses') }}">📚 Explore Courses</a>
+                <a href="{{ url_for('my_courses') }}">🎓 My Courses</a>
+                <a href="{{ url_for('student_assignments') }}">📝 Assignments</a>
+                <a href="{{ url_for('performance_prediction') }}">📊 Performance Prediction</a>
+
+            {% elif session.get('role') == 'teacher' %}
+                <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+                <a href="{{ url_for('create_course') }}">➕ Create Course</a>
+                <a href="{{ url_for('teacher_courses') }}">📚 My Courses</a>
+                <a href="{{ url_for('analytics') }}">📈 Performance Analytics</a>
+
+            {% elif session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}">🏠 Admin Dashboard</a>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div>
+                <h3>Virtual Classroom LMS</h3>
+                <p>Learning and Performance Management</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">
+                    {{ session.get('name', 'U')[0].upper() }}
+                </div>
+                <div>
+                    <strong>{{ session.get('name') }}</strong>
+                    <small>{{ session.get('role', '').title() }}</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+{% else %}
+
+<div class="auth-layout">
+
+{% endif %}
+
+            {% block content %}{% endblock %}
+
+{% if session.get('user_id') %}
+        </section>
+    </main>
+</div>
+{% else %}
+</div>
+{% endif %}
+
+</body>
+</html>

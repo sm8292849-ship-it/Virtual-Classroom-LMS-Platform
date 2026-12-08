@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block title %}Enrolled Students{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Enrolled Students</h1>
+
+    <h2>{{ course.title }}</h2>
+
+    <p>List of students enrolled in this course.</p>
+
+    {% for student in students %}
+
+        <div>
+            <h3>{{ student.name }}</h3>
+            <p>Email: {{ student.email }}</p>
+            <p>Student ID: {{ student.id }}</p>
+        </div>
+
+        <hr>
+
+    {% else %}
+
+        <p>No students enrolled in this course yet.</p>
+
+    {% endfor %}
+
+    <a href="{{ url_for('teacher_courses') }}">Back to My Courses</a>
+
+    <br><br>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</div>
+
+{% endblock %}

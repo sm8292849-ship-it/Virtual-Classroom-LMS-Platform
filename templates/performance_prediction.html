@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Performance Prediction{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h2>Student Performance Prediction</h2>
+    <p>Enter student details to predict final score.</p>
+
+    <form method="POST">
+
+        <label>Attendance (%)</label>
+        <input type="number" name="attendance"
+               min="0" max="100" step="any" required>
+
+        <label>Quiz Marks (%)</label>
+        <input type="number" name="quiz_marks"
+               min="0" max="100" step="any" required>
+
+        <label>Assignment Completion (%)</label>
+        <input type="number" name="assignment_completion"
+               min="0" max="100" step="any" required>
+
+        <label>Study Hours (per day)</label>
+        <input type="number" name="study_hours"
+               min="0" step="any" required>
+
+        <button type="submit">Predict Performance</button>
+
+    </form>
+
+    {% if prediction is not none %}
+        <h3>Predicted Score: {{ prediction }} / 100</h3>
+        <h3>Performance: {{ performance }}</h3>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+
+{% endblock %}
